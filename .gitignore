@@ -1,0 +1,13 @@
+# Secrets — NEVER commit. Chỉ commit các file .example.
+.env
+.greennode.json
+*credentials*.json
+.agentbase/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS
+.DS_Store
