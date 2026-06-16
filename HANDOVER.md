@@ -63,6 +63,9 @@ Xem **`DEPLOY.md`** — hướng dẫn đầy đủ, tự chứa:
 Env bắt buộc khi deploy: `LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL`
 (tuỳ chọn: `LLM_RPM_DEFAULT`, `LLM_RPM_LIMITS`).
 
+> ⚠️ Phải set **cả 3** biến LLM. Chỉ `LLM_API_KEY` là **không đủ** — Clean lẫn Analyze sẽ hỏng (xem ghi chú env trong `DEPLOY.md`).
+> `LLM_MODEL` nên dùng model chain `qwen/qwen3-5-27b,qwen/qwen3.6-27b` (đã verify chạy). `qwen/qwen3.7-plus` bị rate-limit cứng.
+
 ## 5. ⚠️ Bảo mật — đọc trước khi bàn giao
 
 - Bộ này **đã loại** mọi secret: `.env` thật, `.greennode.json` thật, `.agentbase/`, cache.

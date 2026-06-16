@@ -6,7 +6,16 @@
   <title>Transcript → Clean → Report</title>
   <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
   <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.23.6/babel.min.js"></script>
+  <script>
+    // Force the CLASSIC JSX runtime so JSX compiles to React.createElement.
+    // The automatic runtime emits `import { jsx } from "react/jsx-runtime"`,
+    // which Babel injects as a non-module <script> → "Cannot use import
+    // statement outside a module" → #root never mounts (blank page).
+    Babel.registerPreset("react-classic", {
+      presets: [[Babel.availablePresets["react"], { runtime: "classic" }]],
+    });
+  </script>
   <script src="https://unpkg.com/mammoth/mammoth.browser.min.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -17,7 +26,7 @@
 <body class="bg-slate-50">
   <div id="root"></div>
 
-  <script type="text/babel" data-presets="react">
+  <script type="text/babel" data-presets="react-classic">
 const { useState, useRef, useEffect } = React;
 
 /* =========================================================================

@@ -62,6 +62,10 @@ Cần image ở Phần A. Chọn **một** trong hai cách.
 | Pull từ CR nội bộ | bật (`--from-cr`) |
 | Env | `LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL` (+ tuỳ chọn `LLM_RPM_DEFAULT`, `LLM_RPM_LIMITS`) — từ `.env` |
 
+> ⚠️ **Bắt buộc cả 3 biến LLM, không chỉ `LLM_API_KEY`.** Nếu thiếu `LLM_BASE_URL` → bước Clean POST tới URL rỗng và bước Analyze trỏ nhầm `api.openai.com` (gọi bằng key MaaS → fail). Nếu thiếu `LLM_MODEL` → mặc định `gpt-4o-mini` (không có trên MaaS).
+> - `LLM_BASE_URL=https://maas-llm-aiplatform-hcm.api.vngcloud.vn/v1`
+> - `LLM_MODEL` nên là **model chain** (primary,fallback) để né rate-limit, ví dụ `qwen/qwen3-5-27b,qwen/qwen3.6-27b`. Liệt kê model ENABLED bằng skill `/agentbase-llm`. (Lưu ý: `qwen/qwen3.7-plus` bị rate-limit cứng — tránh dùng đơn lẻ.)
+
 ### Cách 1 — Claude Code + skill GreenNode AgentBase (khuyến nghị)
 
 Mở thư mục `src/` trong Claude Code (đã cài plugin/skill `agentbase-deploy`) rồi yêu cầu:
